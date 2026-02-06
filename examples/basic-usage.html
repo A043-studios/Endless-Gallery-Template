@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endless Gallery — Basic Usage</title>
+
+  <link rel="stylesheet" href="../css/gallery.css">
+  <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+  <!--
+    BASIC USAGE EXAMPLE
+    ===================
+    The simplest way to use the Endless Gallery.
+    Just include the CSS, the three JS files, and initialize.
+  -->
+
+  <div id="gallery-container"></div>
+
+  <div class="gallery-instructions">
+    Scroll or drag to explore • Press D for debug mode
+  </div>
+
+  <!-- 1. Config  2. Media manifest  3. Gallery engine -->
+  <script src="../js/config.js"></script>
+  <script src="../js/media-manifest.js"></script>
+  <script src="../js/gallery.js"></script>
+
+  <script>
+    // That's it — three lines to get a working infinite gallery:
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('gallery-container');
+      const gallery = new EndlessGallery(container, MEDIA_ITEMS, GALLERY_CONFIG);
+      window.gallery = gallery; // expose for console debugging
+    });
+  </script>
+</body>
+</html>
+

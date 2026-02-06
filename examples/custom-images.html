@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endless Gallery — Custom Image Set</title>
+
+  <link rel="stylesheet" href="../css/gallery.css">
+  <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+  <!--
+    CUSTOM IMAGE SET EXAMPLE
+    ========================
+    Shows how to define your own MEDIA_ITEMS array
+    instead of using the default media-manifest.js.
+    Uses real A043 project images.
+  -->
+
+  <div id="gallery-container"></div>
+
+  <div class="gallery-instructions">
+    Custom image set • Scroll or drag to explore
+  </div>
+
+  <!-- Only need config + gallery engine (we define our own media below) -->
+  <script src="../js/config.js"></script>
+  <script src="../js/gallery.js"></script>
+
+  <script>
+    // Define your own media items — just an array of objects.
+    // Each item needs: id, src, type. Optional: srcset, thumbnail, aspectRatio, poster.
+    const MY_MEDIA = [
+      {
+        id: "macro-watch-gear",
+        src: "uploads/Extreme Macro Shot Metallic Watch Gear (1).jpeg",
+        type: "image",
+        aspectRatio: 1.5
+      },
+      {
+        id: "gucci-12",
+        src: "uploads/GUCCI_12.jpg",
+        type: "image",
+        aspectRatio: 1.5
+      },
+      {
+        id: "gucci-15",
+        src: "uploads/GUCCI_15.jpg",
+        type: "image",
+        aspectRatio: 1.5
+      },
+      {
+        id: "maelle-visual",
+        src: "uploads/maelle_visual_3.jpg",
+        type: "image",
+        aspectRatio: 1.5
+      },
+      {
+        id: "macro-pebble",
+        src: "uploads/magnific-QYaXk0MZ0XV2eIZ248jA-Extreme_macro_shot_of_a_metallic_pebble_surface_with_iridesce_16d6b722-2b32-4185-828b-71b94b0a0eaf_3.jpeg",
+        type: "image",
+        aspectRatio: 1.0
+      },
+      {
+        id: "macro-coin",
+        src: "uploads/magnific-RQClRObqDymoF7V3PY2b-Extreme_macro_shot_of_a_metallic_coin_edge_with_iridescent_bl_dab65aa9-b15f-4989-86ea-9dfddf9e8c07_2.jpeg",
+        type: "image",
+        aspectRatio: 1.0
+      },
+      {
+        id: "macro-seashell",
+        src: "uploads/magnific-rSABWOKG66lUjKp5PJZJ-Extreme_macro_shot_of_a_small_metallic_seashell_spiral_irides_4bd0250f-313a-4c0b-a024-3c5b68ecd17e_3.jpeg",
+        type: "image",
+        aspectRatio: 1.0
+      },
+      {
+        id: "macro-feather",
+        src: "uploads/magnific-SgKyULjDQfwFM8OYqQkr-Extreme_macro_shot_of_a_metallic_feather_tip_with_iridescent__dbdb52e3-fc11-4882-8351-b20d640dce8d_2.jpeg",
+        type: "image",
+        aspectRatio: 1.0
+      },
+      {
+        id: "macro-leaf",
+        src: "uploads/magnific-V7Xy2vMO9778wVrdpZOi-Extreme_macro_shot_of_a_metallic_leaf_fragment_with_iridescen_48fbe3c8-3cd9-4783-aa65-9edb7d581358_0.jpeg",
+        type: "image",
+        aspectRatio: 1.0
+      },
+      {
+        id: "a043-independence",
+        src: "uploads/a+43pendance02.jpg",
+        type: "image",
+        aspectRatio: 1.5
+      },
+      {
+        id: "comfyui-01496",
+        src: "uploads/ComfyUI_01496_.png",
+        type: "image",
+        aspectRatio: 1.0
+      },
+      {
+        id: "comfyui-01549",
+        src: "uploads/ComfyUI_01549_.png",
+        type: "image",
+        aspectRatio: 1.0
+      },
+      // Videos
+      {
+        id: "head-video",
+        src: "optimized-videos/head-560w.mp4",
+        type: "video",
+        poster: "optimized-videos/head-poster.webp",
+        aspectRatio: 1.0
+      },
+      {
+        id: "floating-rock",
+        src: "optimized-videos/floating-3d-rock-fragment-3-560w.mp4",
+        type: "video",
+        poster: "optimized-videos/floating-3d-rock-fragment-3-poster.webp",
+        aspectRatio: 1.0
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('gallery-container');
+
+      // Use default config but point mediaPath to the media folder
+      const config = { ...GALLERY_CONFIG, mediaPath: '../media/' };
+
+      const gallery = new EndlessGallery(container, MY_MEDIA, config);
+      window.gallery = gallery;
+    });
+  </script>
+</body>
+</html>
+

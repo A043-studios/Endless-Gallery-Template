@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endless Gallery — Custom Layout (Square Grid)</title>
+
+  <link rel="stylesheet" href="../css/gallery.css">
+  <link rel="stylesheet" href="../css/theme.css">
+
+  <style>
+    /*
+      CUSTOM LAYOUT EXAMPLE
+      =====================
+      Uniform square grid: every tile is a perfect square.
+      Images are cropped to fit via object-fit: cover.
+    */
+    .square-grid .gallery-media {
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="square-grid">
+  <div id="gallery-container"></div>
+
+  <div class="gallery-instructions">
+    Uniform Square Grid — 6 columns, 240px tiles, 12px gap
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/media-manifest.js"></script>
+  <script src="../js/gallery.js"></script>
+
+  <script>
+    // Override getAspectRatio to force all tiles to be square
+    class SquareGallery extends EndlessGallery {
+      getAspectRatio(seed) {
+        return 1.0; // height = width → perfect squares
+      }
+    }
+
+    // Custom config: more columns, smaller tiles, tighter gap
+    const customConfig = {
+      ...GALLERY_CONFIG,
+      columns: 6,
+      columnWidth: 240,
+      gap: 12,
+      responsive: {
+        enabled: true,
+        breakpoints: [
+          { maxWidth: 640, columns: 2 },
+          { maxWidth: 1024, columns: 4 },
+          { maxWidth: 1440, columns: 5 },
+          { maxWidth: 1920, columns: 6 },
+          { maxWidth: Infinity, columns: 8 }
+        ]
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('gallery-container');
+      const gallery = new SquareGallery(container, MEDIA_ITEMS, customConfig);
+      window.gallery = gallery;
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endless Gallery — Custom Theme Switcher</title>
+
+  <link rel="stylesheet" href="../css/gallery.css">
+  <link rel="stylesheet" href="../css/theme.css">
+
+  <style>
+    /*
+      CUSTOM THEME EXAMPLE
+      ====================
+      Demonstrates live theme switching using CSS custom properties.
+      Includes a custom "Purple Dream" theme with glow effects.
+    */
+
+    /* Custom Purple Gradient Theme */
+    .purple-dream-theme {
+      --gallery-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gallery-text-color: rgba(255, 255, 255, 0.9);
+      --gallery-focus-color: rgba(255, 255, 255, 0.5);
+      --gallery-loading-bg: rgba(0, 0, 0, 0.3);
+      --gallery-border-radius: 12px;
+      --gallery-item-opacity: 0.85;
+      --gallery-item-opacity-hover: 1.0;
+      --gallery-transition-duration: 500ms;
+    }
+
+    .purple-dream-theme .gallery-media:hover {
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Theme switcher UI */
+    .theme-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 320px;
+    }
+
+    .theme-btn {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .theme-btn.active {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body class="purple-dream-theme">
+  <!-- Theme Switcher -->
+  <div class="theme-switcher">
+    <button class="theme-btn active" data-theme="purple-dream-theme">Purple</button>
+    <button class="theme-btn" data-theme="gallery-theme-light">Light</button>
+    <button class="theme-btn" data-theme="">Dark (default)</button>
+    <button class="theme-btn" data-theme="gallery-theme-minimal">Minimal</button>
+    <button class="theme-btn" data-theme="gallery-theme-high-contrast">High Contrast</button>
+  </div>
+
+  <div id="gallery-container"></div>
+
+  <div class="gallery-instructions">
+    Switch themes above • Scroll or drag to explore
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/media-manifest.js"></script>
+  <script src="../js/gallery.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('gallery-container');
+      const gallery = new EndlessGallery(container, MEDIA_ITEMS, GALLERY_CONFIG);
+
+      // Theme switcher logic
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove all theme classes, apply selected
+          document.body.className = btn.dataset.theme || '';
+
+          // Update active state
+          document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
